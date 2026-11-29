@@ -18,6 +18,9 @@
   GCC:*_*_AARCH64_CC_FLAGS =
 
 [PcdsFixedAtBuild.common]
+  # RAM spans 0x80000000..0x1FD8C0000 (see ABL /memory node)
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x17D8C0000
+
   gQcomTokenSpaceGuid.PcdMipiFrameBufferWidth|1080
   gQcomTokenSpaceGuid.PcdMipiFrameBufferHeight|2160
 
