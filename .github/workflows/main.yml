@@ -2,8 +2,10 @@ name: msm-Build
 
 on:
   workflow_dispatch:
-  push:
-    branches: [master]
+
+concurrency:
+  group: build-r11s
+  cancel-in-progress: true
 
 jobs:
   build:
