@@ -208,7 +208,11 @@ VOID
 EFIAPI
 PlatformSetup()
 {
-  SetupAPSSCpuPerfLevels();
+  //
+  // r11s: PSCI/OSM CPU perf-level interface is unsupported here and crashes
+  // the exception handler.  Linux manages CPU frequency itself.
+  //
+  // SetupAPSSCpuPerfLevels();
 
   // Patch ACPI Tables
   PlatformUpdateAcpiTables();
