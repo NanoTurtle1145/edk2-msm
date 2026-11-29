@@ -18,6 +18,9 @@
   GCC:*_*_AARCH64_CC_FLAGS =
 
 [PcdsFixedAtBuild.common]
+  # 6 GiB board: describe the full DRAM span (base 0x80000000 + 0x180000000)
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x180000000
+
   gQcomTokenSpaceGuid.PcdMipiFrameBufferWidth|1080
   gQcomTokenSpaceGuid.PcdMipiFrameBufferHeight|2160
 
