@@ -200,7 +200,7 @@ READ_LOCK_STATUS   = TRUE
   #
   # Simple Init GUI
   #
-  INF src/main/SimpleInitMain.inf
+  # INF src/main/SimpleInitMain.inf
 
   INF src/kernelfdt/KernelFdtDxe.inf
 
