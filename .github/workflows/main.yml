@@ -21,7 +21,12 @@ jobs:
             libsdl2-2.0-0 libsdl2-dev
 
       - name: Build an image for r11s
-        run: ./build.sh --device r11s
+        run: |
+          mkdir -p /tmp/ccshim
+          printf '#!/bin/sh\nexec /usr/bin/cc -std=gnu11 "$@"\n' > /tmp/ccshim/cc
+          chmod +x /tmp/ccshim/cc
+          export PATH=/tmp/ccshim:$PATH
+          ./build.sh --device r11s
 
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v4
